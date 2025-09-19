@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Constancia de Residencia</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .constancia { border: 1px solid #000; padding: 40px; text-align: center; }
+        h1 { color: #007BFF; }
+        p { text-align: justify; line-height: 1.5; }
+        .firma { margin-top: 80px; }
+        .linea { border-top: 1px solid #000; width: 300px; margin: auto; }
+    </style>
+</head>
+<body>
+    <div class="constancia">
+        <h1>CONSTANCIA DE RESIDENCIA</h1>
+        <p>
+            Quien suscribe, el Consejo Comunal, hace constar que el(la) ciudadano(a) <strong><%= nombre %></strong>,
+            titular de la Cédula de Identidad número <strong><%= cedula %></strong>,
+            reside en la siguiente dirección: <strong><%= direccion %></strong>.
+        </p>
+        <p>
+            El(la) mencionado(a) ciudadano(a) tiene un tiempo de residencia de <strong><%= tiempoResidencia %></strong> años.
+            Esta constancia se emite a solicitud de la parte interesada, a los <strong><%= fecha %></strong>.
+        </p>
+        <div class="firma">
+            <div class="linea"></div>
+            <p>Firma y Sello del Consejo Comunal</p>
+        </div>
+    </div>
+</body>
+</html>
