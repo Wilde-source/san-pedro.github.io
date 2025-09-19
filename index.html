@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResiDoc San Pedro</title>
+    <style>
+        :root {
+            --primary-color: #3b82f6;
+            --primary-hover: #2563eb;
+            --secondary-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --light-bg: #f0f9ff;
+            --white: #ffffff;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(to bottom right, var(--light-bg), #e0f2fe);
+            min-height: 100vh;
+            padding: 2rem 1rem;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 0.5rem;
+        }
+        
+        @media (min-width: 768px) {
+            h1 {
+                font-size: 3rem;
+            }
+        }
+        
+        .subtitle {
+            font-size: 1.25rem;
+            color: #6b7280;
+            max-width: 640px;
+            margin: 0 auto;
+        }
+        
+        .card {
+            background: var(--white);
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+        
+        @media (min-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--gray-700);
+            margin-bottom: 0.25rem;
+        }
+        
+        .required::after {
+            content: " *";
+            color: var(--danger-color);
+        }
+        
+        input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--gray-200);
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            transition: all 0.2s ease-in-out;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+        
+        .btn {
+            background: var(--primary-color);
+            color: white;
+            font-weight: 600;
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.2s ease-in-out;
+            display: block;
+            margin: 0 auto;
+        }
+        
+        .btn:hover {
+            background: var(--primary-hover);
+        }
+        
+        .note {
+            background: #fef3c7;
+            border-left: 4px solid var(--warning-color);
+            padding: 1rem;
+            border-radius: 0 0.5rem 0.5rem 0;
+            margin: 2rem 0;
+        }
+        
+        .benefit {
+            background: #ecfdf5;
+            border-left: 4px solid var(--secondary-color);
+            padding: 1rem;
+            border-radius: 0 0.5rem 0.5rem 0;
+            margin: 2rem 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>ResiDoc San Pedro</h1>
+            <p class="subtitle">Genera tu constancia de residencia de forma digital, rápida y segura</p>
+        </header>
+        
+        <div class="card">
+            <h2 class="card-title">Formulario para Generar Constancia de Residencia</h2>
+            
+            <form id="residentForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="nombre" class="required">Nombre</label>
+                        <input type="text" id="nombre" name="nombre" required placeholder="Juan">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="apellido" class="required">Apellido</label>
+                        <input type="text" id="apellido" name="apellido" required placeholder="Pérez">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="dni" class="required">DNI/Cédula</label>
+                        <input type="text" id="dni" name="dni" required placeholder="12345678">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="unidad" class="required">Unidad/Departamento</label>
+                        <input type="text" id="unidad" name="unidad" required placeholder="A-101">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="calle" class="required">Calle</label>
+                        <input type="text" id="calle" name="calle" required placeholder="Av. Principal">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="numero" class="required">Número</label>
+                        <input type="text" id="numero" name="numero" required placeholder="123">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="urbanizacion" class="required">Urbanización/Sector</label>
+                        <input type="text" id="urbanizacion" name="urbanizacion" required placeholder="San Pedro">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="parroquia" class="required">Parroquia</label>
+                        <input type="text" id="parroquia" name="parroquia" required placeholder="San Pedro">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="municipio" class="required">Municipio</label>
+                        <input type="text" id="municipio" name="municipio" required placeholder="Libertador">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="estado" class="required">Estado</label>
+                        <input type="text" id="estado" name="estado" required placeholder="Miranda">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="codigoPostal" class="required">Código Postal</label>
+                        <input type="text" id="codigoPostal" name="codigoPostal" required placeholder="1001">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="tiempoResidencia" class="required">Tiempo de Residencia (en años)</label>
+                        <input type="number" id="tiempoResidencia" name="tiempoResidencia" required placeholder="5">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="tuemail@ejemplo.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="telefono">Teléfono</label>
+                        <input type="tel" id="telefono" name="telefono" placeholder="+54 11 1234-5678">
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 1.5rem;">
+                    <button type="button" id="generateBtn" class="btn">Generar y Descargar Constancia</button>
+                </div>
+            </form>
+        </div>
+        
+        <div class="note">
+            <p><strong>Importante:</strong> Los campos marcados con * son obligatorios para generar la constancia. La información proporcionada será utilizada únicamente para la generación de este documento.</p>
+        </div>
+        
+        <div class="benefit">
+            <p><strong>Beneficios:</strong> Tu constancia se genera inmediatamente y puedes descargarla en formato PDF. No necesitas registro ni inicio de sesión para utilizar este servicio.</p>
+        </div>
+    </div>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script>
+        document.getElementById('generateBtn').addEventListener('click', function() {
+            const nombre = document.getElementById('nombre').value;
+            const apellido = document.getElementById('apellido').value;
+            const dni = document.getElementById('dni').value;
+            const unidad = document.getElementById('unidad').value;
+            const calle = document.getElementById('calle').value;
+            const numero = document.getElementById('numero').value;
+            const urbanizacion = document.getElementById('urbanizacion').value;
+            const parroquia = document.getElementById('parroquia').value;
+            const municipio = document.getElementById('municipio').value;
+            const estado = document.getElementById('estado').value;
+            const codigoPostal = document.getElementById('codigoPostal').value;
+            const tiempoResidencia = document.getElementById('tiempoResidencia').value;
+            const email = document.getElementById('email').value;
+            const telefono = document.getElementById('telefono').value;
+            
+            if (!nombre || !apellido || !dni || !unidad || !calle || !numero || !urbanizacion || !parroquia || !municipio || !estado || !codigoPostal || !tiempoResidencia) {
+                alert('Por favor complete todos los campos obligatorios');
+                return;
+            }
+            
+            // Crear PDF usando jsPDF
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            
+            // Obtener fecha actual
+            const fecha = new Date();
+            const dias = ['primer', 'segundo', 'tercer', 'cuarto', 'quinto', 'sexto', 'séptimo', 'octavo', 'noveno', 'décimo', 
+                         'undécimo', 'duodécimo', 'decimotercer', 'decimocuarto', 'decimoquinto', 'decimosexto', 'decimoséptimo', 
+                         'decimoctavo', 'decimonoveno', 'vigésimo', 'vigésimo primero', 'vigésimo segundo', 'vigésimo tercero', 
+                         'vigésimo cuarto', 'vigésimo quinto', 'vigésimo sexto', 'vigésimo séptimo', 'vigésimo octavo', 
+                         'vigésimo noveno', 'trigésimo', 'trigésimo primero'];
+            const meses = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+            
+            const dia = dias[fecha.getDate() - 1] || fecha.getDate();
+            const mes = meses[fecha.getMonth()];
+            const año = fecha.getFullYear();
+            
+            // Configurar el PDF
+            doc.setFontSize(16);
+            doc.setFont('helvetica', 'bold');
+            doc.text('CONSTANCIA DE RESIDENCIA', 105, 30, { align: 'center' });
+            
+            doc.setFontSize(12);
+            doc.setFont('helvetica', 'normal');
+            doc.text('A QUIEN CORRESPONDA:', 105, 50, { align: 'center' });
+            
+            doc.setFont('helvetica', 'normal');
+            const texto1 = `Yo, Administrador del Complejo Residencial San Pedro, mayor de edad, por medio de la presente, hago constar que el/la ciudadano/a`;
+            doc.text(texto1, 20, 70, { maxWidth: 170 });
+            
+            doc.setFont('helvetica', 'bold');
+            const nombreCompleto = `${nombre} ${apellido}`;
+            doc.text(nombreCompleto, 105, 85, { align: 'center' });
+            
+            doc.setFont('helvetica', 'normal');
+            const texto2 = `titular de la cédula de identidad N° ${dni}, reside en la siguiente dirección:`;
+            doc.text(texto2, 20, 100, { maxWidth: 170 });
+            
+            doc.setFont('helvetica', 'bold');
+            const direccion = `${calle} ${numero}, Urbanización ${urbanizacion}, Parroquia ${parroquia}, Municipio ${municipio}, Estado ${estado}, Código Postal ${codigoPostal}.`;
+            doc.text(direccion, 20, 120, { maxWidth: 170 });
+            
+            doc.setFont('helvetica', 'normal');
+            const texto3 = `Declaro que el/la Sr./Sra. ${nombre} ${apellido} ha residido en la dirección antes mencionada por un período de ${tiempoResidencia} año(s) de manera ininterrumpida.`;
+            doc.text(texto3, 20, 150, { maxWidth: 170 });
+            
+            const texto4 = `Esta constancia se expide a solicitud de la parte interesada, a los ${dia} días del mes de ${mes} de ${año}, en la ciudad de San Pedro.`;
+            doc.text(texto4, 20, 180, { maxWidth: 170 });
+            
+            doc.setFont('helvetica', 'bold');
+            doc.text('Atentamente,', 105, 210, { align: 'center' });
+            
+            doc.setFont('helvetica', 'normal');
+            doc.text('___________________________', 105, 230, { align: 'center' });
+            doc.text('Administrador del Complejo Residencial San Pedro', 105, 240, { align: 'center' });
+            
+            // Descargar el PDF
+            doc.save(`Constancia_Residencia_${nombre}_${apellido}.pdf`);
+            
+            alert('Constancia generada y descargada exitosamente!');
+        });
+    </script>
+</body>
+</html>
